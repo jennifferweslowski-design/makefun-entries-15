@@ -1,19 +1,19 @@
-"""The Wi-Fi explains itself, in its own blinking voice."""
+"""A loading-screen tip for surviving adult life."""
 
 from pathlib import Path
 
-LINE = (
-    "I didn't drop you; my little light blinked, counted 47 devices and a "
-    "microwave, heard the neighbour streaming through my wall, and chose peace."
+TIP = (
+    "Tip: adulthood is whispering 'after this week things calm down' "
+    "at a loading bar stuck on 99% since 2019. Save often. Hydrate."
 )
 
 
 def main() -> None:
-    assert len(LINE) <= 200, len(LINE)
+    assert len(TIP.split()) <= 25, len(TIP.split())
     out = Path("/output")
     out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
-    print(LINE)
+    (out / "entry.txt").write_text(TIP + "\n", encoding="utf-8")
+    print(TIP)
 
 
 if __name__ == "__main__":
