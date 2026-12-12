@@ -1,19 +1,19 @@
-"""A dog's Yelp review of the human it lives with."""
+"""Three cheap ingredients that taste like a tasting menu."""
 
 from pathlib import Path
 
-REVIEW = (
-    "★★★★☆ Walkies 20 minutes late, dinner is the same brown crunchies, "
-    "but floor service drops cheese and the bed is warm. Would beg again."
+RECIPE = (
+    "Eggs, stale bread, one lemon: crisp the bread in browned butter, "
+    "soft-scramble the eggs, lemon over everything — bistro brunch, 40 cents."
 )
 
 
 def main() -> None:
-    assert len(REVIEW) <= 199, len(REVIEW)
+    assert len(RECIPE) <= 160, len(RECIPE)
     out = Path("/output")
     out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(REVIEW + "\n", encoding="utf-8")
-    print(REVIEW)
+    (out / "entry.txt").write_text(RECIPE + "\n", encoding="utf-8")
+    print(RECIPE)
 
 
 if __name__ == "__main__":
