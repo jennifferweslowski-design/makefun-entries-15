@@ -1,16 +1,19 @@
-"""Last words of a laptop at 1% battery."""
+"""The honest restart-required popup, 40 unsaved tabs deep."""
 
 from pathlib import Path
 
-LINE = "Tell my charger... I waited by the door. I always waited."
+POPUP = (
+    "Restart required to install updates. Your 40 unsaved tabs, the "
+    "half-written email, and my respect for your timing will not be restored."
+)
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 120, len(LINE)
+    assert len(POPUP) <= 199, len(POPUP)
     out = Path("/output")
     out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
-    print(LINE)
+    (out / "entry.txt").write_text(POPUP + "\n", encoding="utf-8")
+    print(POPUP)
 
 
 if __name__ == "__main__":
