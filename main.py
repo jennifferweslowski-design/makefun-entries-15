@@ -1,19 +1,16 @@
-"""The excuse right after 'it works on my machine'."""
+"""Last words of a laptop at 1% battery."""
 
 from pathlib import Path
 
-EXCUSE = (
-    "It works on my machine — where the clock is wrong, the cache is from "
-    "March, and one undocumented env var quietly does all the real work."
-)
+LINE = "Tell my charger... I waited by the door. I always waited."
 
 
 def main() -> None:
-    assert len(EXCUSE) <= 200, len(EXCUSE)
+    assert 1 <= len(LINE) <= 120, len(LINE)
     out = Path("/output")
     out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(EXCUSE + "\n", encoding="utf-8")
-    print(EXCUSE)
+    (out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    print(LINE)
 
 
 if __name__ == "__main__":
